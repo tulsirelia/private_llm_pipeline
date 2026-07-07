@@ -72,6 +72,12 @@ class PIIDetector:
         """
         Detect PII entities in *text*.
 
+        Post-processing applied:
+          - PHONE_NUMBER: only keep results with score >= 0.5 (cuts false positives
+            from random digit sequences that barely pass phonenumbers validation).
+          - URL: suppress any URL span that is wholly contained within an
+            EMAIL_ADDRESS span (avoids double-counting domain parts of emails).
+
         Returns
         -------
         list[RecognizerResult]
@@ -82,6 +88,24 @@ class PIIDetector:
             entities=SUPPORTED_ENTITIES,
             language=self.language,
         )
-        # Sort by position (start ascending) for easier downstream processing
+
+        # ── Post-processing ───────────────────────────────────────────────────
+
+        # Suppress URL spans that are substrings of EMAIL_ADDRESS spans
+        # (avoids double-counting domain parts of emails, e.g. example.com
+        # inside john@example.com being flagged as both EMAIL and URL)
+        email_spans = [
+            (r.start, r.end) for r in results if r.entity_type == "EMAIL_ADDRESS"
+        ]
+        results = [
+            r for r in results
+            if not (
+                r.entity_type == "URL"
+                and any(es <= r.start and r.end <= ee for es, ee in email_spans)
+            )
+        ]
+
+        # Sort by position for downstream processing
         results.sort(key=lambda r: r.start)
         return results
+

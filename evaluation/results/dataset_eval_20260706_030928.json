@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-07-06T03:08:33.655756",
+  "samples_per_dataset": 500,
+  "ai4privacy": {
+    "dataset": "ai4privacy/pii-masking-200k",
+    "samples": 500,
+    "total_entities": 0,
+    "per_type": {},
+    "overall": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "conll2003": {}
+}

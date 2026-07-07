@@ -1,0 +1,122 @@
+{
+  "timestamp": "2026-07-06T03:16:05.744011",
+  "samples_per_dataset": 500,
+  "ai4privacy": {
+    "dataset": "ai4privacy/pii-masking-200k",
+    "samples": 500,
+    "total_entities": 571,
+    "per_type": {
+      "PHONE_NUMBER": {
+        "precision": 0.1,
+        "recall": 0.2777777777777778,
+        "f1": 0.14705882352941177,
+        "tp": 5,
+        "fp": 45,
+        "fn": 13
+      },
+      "PERSON": {
+        "precision": 0.6141732283464567,
+        "recall": 0.5512367491166078,
+        "f1": 0.5810055865921787,
+        "tp": 156,
+        "fp": 98,
+        "fn": 127
+      },
+      "NRP": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 17,
+        "fn": 15
+      },
+      "PASSWORD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 40
+      },
+      "IP_ADDRESS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 87,
+        "fp": 0,
+        "fn": 0
+      },
+      "EMAIL_ADDRESS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 47,
+        "fp": 0,
+        "fn": 0
+      },
+      "URL": {
+        "precision": 0.3584905660377358,
+        "recall": 1.0,
+        "f1": 0.5277777777777778,
+        "tp": 38,
+        "fp": 68,
+        "fn": 0
+      },
+      "CRYPTO": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 14
+      },
+      "IBAN_CODE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 14,
+        "fp": 0,
+        "fn": 0
+      },
+      "CREDIT_CARD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0
+      }
+    },
+    "overall": {
+      "precision": 0.6013864818024264,
+      "recall": 0.6241007194244604,
+      "f1": 0.6125330979699911,
+      "tp": 347,
+      "fp": 230,
+      "fn": 209
+    }
+  },
+  "conll2003": {
+    "dataset": "conll2003",
+    "samples": 500,
+    "total_entities": 332,
+    "per_type": {
+      "PERSON": {
+        "precision": 0.9713261648745519,
+        "recall": 0.8162650602409639,
+        "f1": 0.8870703764320785,
+        "tp": 271,
+        "fp": 8,
+        "fn": 61
+      }
+    },
+    "overall": {
+      "precision": 0.9713261648745519,
+      "recall": 0.8162650602409639,
+      "f1": 0.8870703764320785,
+      "tp": 271,
+      "fp": 8,
+      "fn": 61
+    }
+  }
+}

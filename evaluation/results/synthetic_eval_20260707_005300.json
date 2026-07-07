@@ -1,0 +1,71 @@
+{
+  "dataset": "synthetic_faker",
+  "samples_per_type": 300,
+  "entity_types": [
+    "API_KEY",
+    "PASSWORD",
+    "DB_CONNECTION_STRING",
+    "EMAIL_ADDRESS",
+    "PHONE_NUMBER",
+    "IP_ADDRESS"
+  ],
+  "per_type": {
+    "API_KEY": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "fn": 0
+    },
+    "PASSWORD": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "fn": 0
+    },
+    "DB_CONNECTION_STRING": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "fn": 0
+    },
+    "EMAIL_ADDRESS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "fn": 0
+    },
+    "PHONE_NUMBER": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "tp": 250,
+      "fp": 0,
+      "fn": 50
+    },
+    "IP_ADDRESS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 300,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "overall": {
+    "precision": 1.0,
+    "recall": 0.9722222222222222,
+    "f1": 0.9859154929577464,
+    "tp": 1750,
+    "fp": 0,
+    "fn": 50
+  },
+  "timestamp": "2026-07-07T00:53:00.482591"
+}

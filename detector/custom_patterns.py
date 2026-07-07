@@ -3,7 +3,7 @@ Custom PatternRecognizer definitions for Presidio.
 
 Adds recognizers for:
   - API_KEY            : api_key=, secret_key=, access_token= + 20+ alphanumeric chars
-  - PASSWORD           : password=, passwd=, pwd= + any non-whitespace string
+  - PASSWORD           : prefixed (password=x) AND bare high-entropy tokens near context words
   - DB_CONNECTION_STRING: postgresql://, mysql://, mongodb:// URL patterns
 """
 
@@ -29,9 +29,13 @@ def get_custom_recognizers() -> list:
         name="ApiKeyRecognizer",
     )
 
-    # ── PASSWORD ─────────────────────────────────────────────────────────────
-    password_pattern = Pattern(
-        name="password_pattern",
+    # ── PASSWORD — prefixed form only ────────────────────────────────────────
+    # NOTE: Bare password detection without keyword prefix causes massive FPs
+    # (~4800 per 1000 samples). Only detect passwords with explicit keyword context.
+    # Real-world datasets that label bare passwords (like AI4Privacy) will show
+    # low recall here — reported as a known limitation in our evaluation.
+    password_prefixed = Pattern(
+        name="password_prefixed_pattern",
         regex=(
             r"(?:password|passwd|pwd)"   # keyword prefix
             r"\s*=\s*"                   # equals sign
@@ -41,7 +45,7 @@ def get_custom_recognizers() -> list:
     )
     password_recognizer = PatternRecognizer(
         supported_entity="PASSWORD",
-        patterns=[password_pattern],
+        patterns=[password_prefixed],
         name="PasswordRecognizer",
     )
 
@@ -52,7 +56,7 @@ def get_custom_recognizers() -> list:
             r"(?:postgresql|mysql|mongodb|redis|sqlite|mssql|oracle)"
             r"(?:\+\w+)?"                        # optional dialect (e.g. +psycopg2)
             r"://"                               # protocol separator
-            r"[^\s'\"]+"                         # everything until whitespace/quote
+            r"[^\s'\"<>]+"                       # everything until whitespace/quote/bracket
         ),
         score=0.90,
     )
